@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Jaibhoomi Naturals — Pure Soil (naisargika raitara thota). Walk into our natural farm stall of jaggery, cold-pressed oils, wild honey, heritage ragi, and fresh greens."
+  />
+  <title>Jaibhoomi Naturals — Pure Soil | naisargika raitara thota</title>
+  <link
+    rel="icon"
+    type="image/png"
+    href="./assets/hero/jaibhoomi-logo.png"
+  />
+
+  <!-- Editorial & Kannada Typography (graceful system fallbacks if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Noto+Serif+Kannada:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/tokens.css?v=2" />
+  <link rel="stylesheet" href="./css/hero.css?v=2" />
+</head>
+<body>
+  <!-- =====================================================================
+       HERO SECTION — Walk-In Farm Arrival ("Jaibhoomi Naturals — Pure Soil")
+       ===================================================================== -->
+  <section
+    id="hero"
+    class="hero"
+    data-hero
+    data-state="playing"
+    data-subtitle-mode="fallback-only"
+    aria-label="Jaibhoomi Naturals — Pure Soil Walk-In Hero"
+  >
+    <!-- Fallback Poster / Static Warm Earth Layer (prevents flash & supports video failure / reduced motion) -->
+    <div class="hero__fallback" aria-hidden="true">
+      <div class="hero__fallback-glow"></div>
+      <img
+        class="hero__fallback-emblem"
+        src="./assets/hero/jaibhoomi-logo.png"
+        alt=""
+        loading="eager"
+      />
+    </div>
+
+    <!-- Full-Bleed Walk-In Video Layer -->
+    <div class="hero__media" aria-hidden="true">
+      <video
+        id="heroVideo"
+        class="hero__video is-ready"
+        data-hero-video
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+      >
+        <!-- Primary path (easy to override in js/hero-config.js or here) -->
+        <source src="./gemini_generated_video_708494ad.mp4" type="video/mp4" />
+        <source src="./assets/video/video_1.mp4" type="video/mp4" />
+      </video>
+      <!-- Feathered live patch covering the bottom-right Gemini watermark corner -->
+      <canvas id="heroWatermarkPatch" class="hero__wm-patch" aria-hidden="true"></canvas>
+    </div>
+
+    <!-- Top/Bottom Edge Legibility Vignettes (lightweight so counter stays crisp) -->
+    <div class="hero__scrim hero__scrim--top" aria-hidden="true"></div>
+    <div class="hero__scrim hero__scrim--bottom" aria-hidden="true"></div>
+
+    <!-- Subtle Golden Pollen Ambient Canvas (auto-paused off-screen & under reduced motion) -->
+    <canvas id="heroPollen" class="hero__pollen" aria-hidden="true"></canvas>
+
+    <!-- Foreground Overlay UI -->
+    <div class="hero__chrome">
+      <!-- Top Brand Header -->
+      <header class="hero__header">
+        <a href="#hero" class="hero__brand" aria-label="Jaibhoomi Naturals — Pure Soil">
+          <img
+            class="hero__logo"
+            data-hero-logo
+            src="./assets/hero/jaibhoomi-logo.png"
+            alt="Jaibhoomi Naturals — Pure Soil emblem"
+          />
+          <span class="hero__brand-copy">
+            <span class="hero__brand-name" data-hero-brand-name>Jaibhoomi Naturals</span>
+            <span class="hero__brand-tagline">
+              <span data-hero-brand-tagline>Pure Soil</span>
+              <span class="hero__dot" aria-hidden="true">·</span>
+              <span class="hero__brand-kn" lang="kn" data-hero-kannada>ನೈಸರ್ಗಿಕ ರೈತರ ತೋಟ</span>
+            </span>
+          </span>
+        </a>
+
+        <nav class="hero__nav" aria-label="Walk-in playback controls">
+          <button
+            type="button"
+            class="hero__utility-btn"
+            data-hero-skip
+            aria-label="Skip walk-in animation to counter view"
+          >
+            Skip Walk-In
+          </button>
+          <button
+            type="button"
+            class="hero__utility-btn"
+            data-hero-replay
+            aria-label="Replay farm walk-in animation"
+            hidden
+          >
+            Replay Walk-In
+          </button>
+        </nav>
+      </header>
+
+      <!-- Bottom Arrival Stage & Scroll / Action Trigger -->
+      <div class="hero__footer">
+        <div class="hero__title-lockup">
+          <h1 class="hero__subtitle" data-hero-subtitle>
+            naisargika raitara thota
+          </h1>
+        </div>
+
+        <div class="hero__actions">
+          <a
+            href="#purpose"
+            class="hero__cta"
+            data-hero-cta
+            data-hero-scroll-trigger
+          >
+            <span class="hero__cta-label" data-hero-cta-label>Enter Store</span>
+            <svg
+              class="hero__cta-icon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14" />
+              <path d="m19 12-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 2 ANCHOR — Why Jaibhoomi / Purpose -> Promise -> Products
+       Update transition.targetSelector in js/hero-config.js if needed.
+       ===================================================================== -->
+  <main id="purpose" class="harvest-stage" tabindex="-1" aria-label="Our Purpose and Store Sections">
+    <div class="harvest-stage__inner">
+      <div class="harvest-stage__header">
+        <span class="harvest-stage__kicker">Next · Section Roadmap</span>
+        <h2 class="harvest-stage__title">
+          Our Purpose. <em>Pure Soil.</em>
+        </h2>
+        <p class="harvest-stage__lead">
+          Ready for your client statements on why Jaibhoomi Naturals was founded, what it overcomes, our customer promise, and your categorized product catalog below.
+        </p>
+      </div>
+
+      <div class="harvest-grid">
+        <article class="harvest-card">
+          <span class="harvest-card__num">02</span>
+          <h3 class="harvest-card__name">Why We Started &amp; Purpose</h3>
+          <p class="harvest-card__kn" lang="kn">ನಮ್ಮ ಉದ್ದೇಶ</p>
+          <p class="harvest-card__desc">Client statements on why this project was built and the challenges it overcomes for farmers and families.</p>
+        </article>
+        <article class="harvest-card">
+          <span class="harvest-card__num">03</span>
+          <h3 class="harvest-card__name">Our Promise to Customers</h3>
+          <p class="harvest-card__kn" lang="kn">ನಮ್ಮ ಭರವಸೆ</p>
+          <p class="harvest-card__desc">Uncompromised purity, natural farming practices, and honest farm-to-table transparency.</p>
+        </article>
+        <article class="harvest-card">
+          <span class="harvest-card__num">04</span>
+          <h3 class="harvest-card__name">Available Products</h3>
+          <p class="harvest-card__kn" lang="kn">ನೈಸರ್ಗಿಕ ಉತ್ಪನ್ನಗಳು</p>
+          <p class="harvest-card__desc">Categorized harvest catalog from your updated product sheets.</p>
+        </article>
+      </div>
+
+      <div class="harvest-stage__back">
+        <a href="#hero" class="harvest-stage__back-link">
+          ↑ Return to Walk-In Stall
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modular Hero Scripts (Config -> Pollen -> Controller) -->
+  <script src="./js/hero-config.js?v=2"></script>
+  <script src="./js/pollen-canvas.js?v=2"></script>
+  <script src="./js/hero-controller.js?v=2"></script>
+</body>
+</html>

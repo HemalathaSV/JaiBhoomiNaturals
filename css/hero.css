@@ -1,0 +1,654 @@
+/* ==========================================================================
+   Jaibhoomi Naturals — Walk-In Hero & Harvest Transition Target
+   ========================================================================== */
+
+/* 1. Full-Bleed Hero Stage (100vw x 100vh / 100dvh)
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 560px;
+  overflow: hidden;
+  background-color: var(--earth-dark);
+  isolation: isolate;
+}
+
+/* Fallback Poster / Static Warm Earth State */
+.hero__fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 24% 22%, rgba(224, 184, 96, 0.22), transparent 52%),
+    radial-gradient(circle at 50% 62%, rgba(92, 44, 22, 0.45), transparent 65%),
+    linear-gradient(180deg, #1d120e 0%, var(--earth-dark) 100%);
+  opacity: 1;
+  transition: opacity 600ms var(--ease-organic);
+}
+
+.hero__fallback-glow {
+  position: absolute;
+  width: min(70vw, 480px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 184, 96, 0.22) 0%, transparent 70%);
+  filter: blur(24px);
+}
+
+.hero__fallback-emblem {
+  position: relative;
+  width: clamp(9rem, 22vw, 15rem);
+  height: auto;
+  opacity: 0.34;
+  transform: translateY(-6%);
+  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.55));
+}
+
+.hero[data-state="playing"] .hero__fallback,
+.hero[data-state="settled"] .hero__fallback {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero[data-state="fallback"] .hero__fallback-emblem {
+  opacity: 0.85;
+}
+
+/* Full-Bleed Walk-In Video Layer */
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transition: opacity 500ms var(--ease-organic);
+}
+
+.hero[data-state="fallback"] .hero__media {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  opacity: 1;
+  filter: contrast(1.05) saturate(1.04) brightness(1.01);
+  transition: opacity 450ms var(--ease-gentle);
+}
+
+/* Feathered live canvas patch covering the bottom-right Gemini watermark */
+.hero__wm-patch {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  filter: contrast(1.05) saturate(1.04) brightness(1.01);
+}
+
+/* Compact Top/Bottom Edge Legibility Vignettes (keeps center/counter crisp) */
+.hero__scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hero__scrim--top {
+  top: 0;
+  height: clamp(5.5rem, 15vh, 8.5rem);
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 11, 9, 0.58) 0%,
+    rgba(20, 11, 9, 0.18) 55%,
+    transparent 100%
+  );
+}
+
+.hero__scrim--bottom {
+  bottom: 0;
+  height: clamp(8.5rem, 24vh, 13.5rem);
+  background: linear-gradient(
+    to top,
+    rgba(20, 11, 9, 0.82) 0%,
+    rgba(20, 11, 9, 0.36) 42%,
+    transparent 100%
+  );
+}
+
+/* Ambient Golden Pollen Canvas */
+.hero__pollen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* 2. Foreground Chrome (Header + Arrival Footer)
+   -------------------------------------------------------------------------- */
+.hero__chrome {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--hero-pad-y) var(--hero-pad-x);
+  pointer-events: none;
+}
+
+.hero__header,
+.hero__footer {
+  pointer-events: auto;
+}
+
+/* Top Brand Header */
+.hero__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 700ms var(--ease-organic), transform 700ms var(--ease-organic);
+}
+
+.hero.is-chrome-visible .hero__header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.hero__logo {
+  width: clamp(2.5rem, 4.2vw, 3.35rem);
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 12px rgba(20, 11, 9, 0.55));
+}
+
+.hero__brand-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hero__brand-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  color: var(--cream-light);
+  text-shadow: 0 2px 12px rgba(20, 11, 9, 0.75);
+}
+
+.hero__brand-tagline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+  font-size: clamp(0.68rem, 0.95vw, 0.78rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--harvest-gold);
+  text-shadow: 0 1px 8px rgba(20, 11, 9, 0.85);
+}
+
+.hero__dot {
+  opacity: 0.65;
+}
+
+.hero__brand-kn {
+  font-family: var(--font-kn);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: rgba(247, 242, 233, 0.88);
+  font-weight: 400;
+}
+
+/* Header Navigation & Walk-In Utility Button */
+.hero__nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+  flex-shrink: 0;
+}
+
+.hero__nav-link {
+  position: relative;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(247, 242, 233, 0.88);
+  padding: 0.35rem 0;
+  transition: color var(--t-hover) var(--ease-gentle);
+}
+
+.hero__nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--harvest-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-hover) var(--ease-organic);
+}
+
+.hero__nav-link:hover,
+.hero__nav-link:focus-visible {
+  color: var(--harvest-gold);
+}
+
+.hero__nav-link:hover::after,
+.hero__nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.hero__utility-btn {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(247, 242, 233, 0.28);
+  background: rgba(20, 11, 9, 0.44);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream-light);
+  transition:
+    border-color var(--t-hover) var(--ease-gentle),
+    background-color var(--t-hover) var(--ease-gentle),
+    color var(--t-hover) var(--ease-gentle);
+}
+
+.hero__utility-btn:hover,
+.hero__utility-btn:focus-visible {
+  border-color: var(--harvest-gold);
+  background: rgba(20, 11, 9, 0.72);
+  color: var(--harvest-gold);
+}
+
+.hero__utility-btn[hidden] {
+  display: none;
+}
+
+/* 3. Bottom Arrival Lockup & Explore Action Trigger
+   -------------------------------------------------------------------------- */
+.hero__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-bottom: max(0.15rem, env(safe-area-inset-bottom));
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 850ms var(--ease-organic), transform 850ms var(--ease-organic);
+}
+
+.hero.is-chrome-visible .hero__footer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__title-lockup {
+  text-align: center;
+  max-width: 40rem;
+}
+
+/* "naisargika raitara thota" Editorial Display Layer */
+.hero__subtitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.85rem, 3.8vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: 0.025em;
+  color: var(--cream-light);
+  text-shadow:
+    0 2px 22px rgba(20, 11, 9, 0.92),
+    0 0 36px rgba(224, 184, 96, 0.22);
+}
+
+/* Avoid double-printing over baked-in video caption on desktop unless fallback/always */
+.hero[data-subtitle-mode="fallback-only"]:not([data-state="fallback"]) .hero__subtitle {
+  display: none;
+}
+
+.hero[data-subtitle-mode="hidden"] .hero__subtitle {
+  display: none;
+}
+
+/* Enter Store CTA */
+.hero__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.68rem 1.45rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(224, 184, 96, 0.62);
+  background: rgba(20, 11, 9, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cream-light);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  transition:
+    transform var(--t-hover) var(--ease-organic),
+    border-color var(--t-hover) var(--ease-gentle),
+    background-color var(--t-hover) var(--ease-gentle),
+    color var(--t-hover) var(--ease-gentle),
+    box-shadow var(--t-hover) var(--ease-gentle);
+}
+
+.hero__cta:hover,
+.hero__cta:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--harvest-gold);
+  background: rgba(92, 44, 22, 0.82);
+  color: var(--harvest-gold);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.hero__cta-icon {
+  transition: transform var(--t-hover) var(--ease-organic);
+}
+
+.hero__cta:hover .hero__cta-icon,
+.hero__cta:focus-visible .hero__cta-icon {
+  transform: translateY(3px);
+}
+
+.hero__scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247, 242, 233, 0.74);
+  transition: color var(--t-hover) var(--ease-gentle);
+}
+
+.hero__scroll-cue:hover,
+.hero__scroll-cue:focus-visible {
+  color: var(--harvest-gold);
+}
+
+.hero__scroll-line {
+  position: relative;
+  width: 1px;
+  height: 2rem;
+  background: rgba(247, 242, 233, 0.25);
+  overflow: hidden;
+}
+
+.hero__scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  background: var(--harvest-gold);
+  animation: scrollDrop 2.1s var(--ease-organic) infinite;
+}
+
+@keyframes scrollDrop {
+  0% {
+    top: -60%;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    top: 115%;
+    opacity: 0;
+  }
+}
+
+/* Focus Outlines for Accessibility */
+.hero a:focus-visible,
+.hero button:focus-visible,
+.harvest-stage a:focus-visible {
+  outline: 2px solid var(--harvest-gold);
+  outline-offset: 3px;
+}
+
+/* 4. Next Section / 3D Slides Transition Anchor (#harvest)
+   -------------------------------------------------------------------------- */
+.harvest-stage {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(92, 44, 22, 0.08), transparent 45%),
+    var(--paper-surface);
+  color: var(--teak-ink);
+  padding: clamp(4rem, 9vh, 6.5rem) var(--hero-pad-x);
+  border-top: 1px solid rgba(224, 184, 96, 0.35);
+}
+
+.harvest-stage__inner {
+  max-width: 78rem;
+  margin: 0 auto;
+}
+
+.harvest-stage__header {
+  max-width: 44rem;
+  margin-bottom: clamp(2.25rem, 5vh, 3.5rem);
+}
+
+.harvest-stage__kicker {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--soil-terracotta);
+}
+
+.harvest-stage__title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.6vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--teak-ink);
+}
+
+.harvest-stage__title em {
+  font-style: italic;
+  color: var(--soil-terracotta);
+}
+
+.harvest-stage__lead {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  color: rgba(42, 18, 16, 0.78);
+  max-width: 38rem;
+}
+
+.harvest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.harvest-card {
+  padding: clamp(1.25rem, 2.4vw, 1.85rem);
+  border-radius: 14px;
+  border: 1px solid rgba(42, 18, 16, 0.14);
+  background: rgba(255, 252, 247, 0.65);
+  transition: transform var(--t-hover) var(--ease-organic), border-color var(--t-hover) var(--ease-gentle);
+}
+
+.harvest-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--soil-terracotta);
+}
+
+.harvest-card__num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--soil-terracotta);
+  margin-bottom: 0.45rem;
+}
+
+.harvest-card__name {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--teak-ink);
+}
+
+.harvest-card__kn {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-kn);
+  font-size: 0.92rem;
+  color: var(--soil-terracotta);
+}
+
+.harvest-card__desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(42, 18, 16, 0.78);
+}
+
+.harvest-stage__back {
+  margin-top: clamp(2.25rem, 5vh, 3.5rem);
+}
+
+.harvest-stage__back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(42, 18, 16, 0.24);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teak-ink);
+  transition: background-color var(--t-hover) var(--ease-gentle), color var(--t-hover) var(--ease-gentle);
+}
+
+.harvest-stage__back-link:hover {
+  background-color: var(--teak-ink);
+  color: var(--cream-light);
+}
+
+/* 5. Responsive Breakpoints (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .harvest-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  /* On portrait mobile, object-fit: cover crops the edges of the baked 16:9 caption,
+     so reveal the crisp live HTML title layer safely above the CTA. */
+  .hero[data-subtitle-mode="fallback-only"] .hero__subtitle {
+    display: block;
+  }
+
+  .hero__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+  }
+
+  .hero__actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hero__scroll-cue {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__nav-link {
+    display: none;
+  }
+
+  .hero__brand-tagline {
+    letter-spacing: 0.12em;
+  }
+
+  .hero__cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .harvest-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 6. Reduced Motion Overrides
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero__media {
+    transform: scale(1);
+  }
+
+  .hero__header,
+  .hero__footer {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero__scroll-line::after {
+    animation: none;
+    top: 25%;
+    opacity: 0.85;
+  }
+
+  .hero__pollen {
+    display: none;
+  }
+}

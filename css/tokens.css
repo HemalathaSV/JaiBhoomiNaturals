@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Jaibhoomi Naturals ("Pure Soil") — Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Core Earth & Harvest Palette */
+  --earth-dark: #140b09;
+  --earth-umber: #211410;
+  --teak-ink: #2a1210;
+  --soil-terracotta: #5c2c16;
+  --harvest-gold: #e0b860;
+  --harvest-amber: #c9963e;
+  --leaf-moss: #3d5a2b;
+  --cream-light: #f7f2e9;
+  --cream-muted: rgba(247, 242, 233, 0.78);
+  --paper-surface: #f3e3d6;
+
+  /* Typography Stacks */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Jost', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-kn: 'Noto Serif Kannada', 'Nirmala UI', serif;
+
+  /* Motion Curves & Durations */
+  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-reveal: 900ms;
+  --t-hover: 280ms;
+
+  /* Layout & Safe Areas */
+  --hero-pad-x: clamp(1.25rem, 4vw, 3.75rem);
+  --hero-pad-y: clamp(1rem, 3.2vh, 2.5rem);
+  --radius-pill: 999px;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--earth-dark);
+  color: var(--cream-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  background-color: var(--earth-dark);
+  color: var(--cream-light);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+img,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Respect Reduced Motion Globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
